@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Variables, boucles et conditions</title>
+<style>
+body{font:18px/1.55 system-ui,sans-serif;color:#1a273b;background:#f3f6fb;margin:0}
+main{max-width:860px;margin:auto;padding:1.2rem}h1,h2{line-height:1.18;color:#183863}
+nav{background:#e3edf9;padding:1rem;border-radius:.5rem}a{color:#164d99}a:focus,button:focus,input:focus{outline:3px solid #bc5900;outline-offset:3px}
+.card{background:white;border:1px solid #c4d2e0;border-radius:.7rem;padding:1.2rem;margin:1rem 0}
+label{display:block;font-weight:650;margin:.8rem 0 .2rem}input,button{font:inherit;padding:.45rem}
+button{background:#1f5187;color:white;border:0;border-radius:.35rem;cursor:pointer;margin:.5rem .3rem .5rem 0}button:hover{background:#12355c}
+output,.result{display:block;border-left:4px solid #256749;background:#e9f6ed;padding:.8rem;margin:.7rem 0;white-space:pre-wrap}
+svg{display:block;background:#fff;border:1px solid #a9b9c8;max-width:100%;height:auto}table{border-collapse:collapse}td,th{border:1px solid #9aabb9;padding:.35rem;text-align:left}
+</style></head><body><main><nav><a href="index.html">← Accueil des ateliers</a></nav><h1>Variables, boucles et conditions</h1><p>Une boutique additionne trois prix : 2, 3 et 4 €. Avant de cliquer, calcule le total. La variable <code>total</code> commence à 0 ; chaque tour lui ajoute le prochain prix.</p>
+<section class="card"><h2>Tracer la boucle</h2><pre>total = 0
+for prix in [2, 3, 4]:
+    total = total + prix</pre><button id="next">Faire un tour</button><button id="reset">Recommencer</button><output id="trace" aria-live="polite">Avant le premier tour : total = 0.</output><p>La boucle s’arrête après les trois prix. Une liste vide ne produirait aucun tour : le total resterait 0.</p></section>
+<section class="card"><h2>Tester une condition</h2><p>Un accès est gratuit lorsque l’âge est strictement inférieur à 12 ans. Essaie 11 puis 12 : la borne est-elle incluse ?</p><label for="age">Âge entier de 0 à 120</label><input id="age" type="number" min="0" max="120" step="1" value="11"><button id="check">Évaluer age &lt; 12</button><output id="condition" aria-live="polite">Aucun test effectué.</output></section><script>const prices=[2,3,4];let i=0,total=0;const trace=document.getElementById('trace');
+document.getElementById('next').addEventListener('click',()=>{if(i>=prices.length){trace.textContent='Boucle terminée : total = '+total+' €. Aucun prix ne reste.';return}const old=total;total+=prices[i];trace.textContent='Tour '+(i+1)+' : ancien total '+old+' + prix '+prices[i]+' = nouveau total '+total+' €.';i++});
+document.getElementById('reset').addEventListener('click',()=>{i=0;total=0;trace.textContent='Avant le premier tour : total = 0.'});
+document.getElementById('check').addEventListener('click',()=>{const field=document.getElementById('age'),out=document.getElementById('condition');if(!field.validity.valid||field.value.trim()===''){out.textContent='Saisis un âge entier entre 0 et 120.';return}const age=Number(field.value);out.textContent=age+' < 12 est '+(age<12?'vrai : accès gratuit.':'faux : la règle de gratuité ne s’applique pas.');});</script></main></body></html>
