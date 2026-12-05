@@ -1,0 +1,7 @@
+# Conserver les supports de cours uniquement sur cet ordinateur.
+/*
+!/.gitignore
+!/README.md
+!/exercice/
+/exercice/*
+!/exercice/diffop.py
